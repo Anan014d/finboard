@@ -16,6 +16,7 @@
     "react-grid-layout": "^2.2.2",
     "recharts": "^3.7.0",
     "styled-components": "^6.3.8",
+    "uuid": "^13.0.0",
     "zustand": "^5.0.10"
   },
   "devDependencies": {
@@ -23,6 +24,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/styled-components": "^5.1.36",
+    "@types/uuid": "^10.0.0",
     "eslint": "^9",
     "eslint-config-next": "16.1.4",
     "typescript": "^5"

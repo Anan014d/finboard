@@ -1,36 +1,110 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🚀 FinBoard: Institutional-Grade Financial Dashboard
 
-## Getting Started
+FinBoard is a high-performance, **No-Code Financial Terminal** built for professional-grade data visualization. It allows users to turn any raw JSON API into a live-syncing dashboard of market cards, data tables, and time-series charts without writing a single line of code.
 
-First, run the development server:
+![Dashboard Preview](https://img.shields.io/badge/Status-Institutional_Grade-10b981?style=for-the-badge)
+![Next.js](https://img.shields.io/badge/Next.js_15-000000?style=for-the-badge&logo=next.js&logoColor=white)
+![React](https://img.shields.io/badge/React_19-20232a?style=for-the-badge&logo=react&logoColor=61dafb)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+---
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 📖 About the Project
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+FinBoard was engineered to solve the "last mile" problem of financial data: moving from raw API endpoints to actionable visual insights. Whether you are tracking Bitcoin rates from **Coinbase**, market assets from **CoinCap**, or stock history from **Finnhub**, FinBoard provides the mapping logic to visualize that data in seconds.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Core Philosophy:
+*   **No-Code Integration**: Connect any financial API URL and map fields visually.
+*   **Data Intelligence**: Automatic detection of OHLC (Open, High, Low, Close) values and currency symbols.
+*   **Visual Excellence**: A premium dark-terminal aesthetic with glassmorphism and micro-animations.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## ✨ Key Features
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 1. Dynamic Widget Engine
+*   **⊞ Card View**: Track single metrics like "BTC/INR Price" or "Market Cap."
+*   **▦ Table View**: Explore multiple rows of data (e.g., Top 100 Crypto Assets) with built-in sorting and live search.
+*   **📊 Chart View**: Visualize time-series trends (1D, 1W, 1M) with intelligent X-axis timestamp formatting.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 2. Intelligent Data Mapping 👁
+*   **Array Explorer**: Drills down into nested API responses (like `data.rates` or `history.prices`).
+*   **Smart Formats**: Built-in support for Currency ($/₹/€), Percentages (%), and deep-precision Crypto decimals (up to 8 places).
+*   **Field Validation**: Prevents project crashes by validating numeric versus string fields during setup.
 
-## Deploy on Vercel
+### 3. Layout & Persistence
+*   **Drag-and-Drop Grid**: Fully customizable dashboard layout.
+*   **Local Persistence**: Your configuration is saved in the browser instantly.
+*   **JSON Portability**: Export your entire dashboard logic or import a shared workspace configuration via JSON.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🛠 Tech Stack
+
+*   **Framework**: [Next.js 15+](https://nextjs.org/) (App Router + Server Actions)
+*   **Language**: [TypeScript](https://www.typescriptlang.org/) (Strict mode)
+*   **Styling**: [Styled-Components 6+](https://styled-components.com/) (Transient props + Glassmorphism)
+*   **Charts**: [Recharts](https://recharts.org/) (Responsive engine)
+*   **State Management**: [Zustand](https://zustand-demo.pmnd.rs/) (Real-time store)
+*   **Backend Support**: Internal API Proxy for resolving CORS issues with external financial APIs.
+
+---
+
+## 🚀 How to Run locally
+
+### Prerequisites
+*   Node.js 18.x or higher
+*   npm or yarn
+
+### Installation steps
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/your-username/finboard.git
+   cd finboard
+   ```
+
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+3. **Configure Environment Variables:**
+   Create a `.env.local` file in the root directory and add your API keys (optional):
+   ```bash
+   FINNHUB_KEY=your_key_here
+   ALPHA_VANTAGE_KEY=your_key_here
+   ```
+
+4. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+
+5. **Open the browser:**
+   Navigate to `http://localhost:3000` to start building your dashboard.
+
+---
+
+## 🧭 User Flow: Adding a Widget
+
+1.  **Enter Name & URL**: Paste any financial JSON API URL.
+2.  **Test Connection**: Confirm the API is working and see top-level fields.
+3.  **Choose Mode**: Pick Card, Table, or Chart.
+4.  **Select Fields**: Use the "Add" button to map API fields to UI labels.
+5.  **Set Refresh**: Configure how often the data syncs (e.g., 30s).
+6.  **Analyze**: View your institutional-grade widget on the dashboard.
+
+---
+
+## 💼 Interview-Ready Presentation Points
+
+If presenting this project, highlight these engineering decisions:
+*   **Dynamic Component Resolution**: Use of `next/dynamic` to prevent SSR hydration errors with local storage.
+*   **JSON Path Extraction**: Implementation of a custom `getValueByPath` utility to traverse deep API structures.
+*   **Graceful Failures**: Implementing professional "Empty States" and validation to handle API timeouts or malformed data.
+
+---
+
+## 📄 License
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+Developed with 💻 and ☕ by the FinBoard Team.
