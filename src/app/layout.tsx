@@ -25,7 +25,7 @@ export default function RootLayout({
         <title>FinBoard | Advanced Finance Dashboard</title>
         <meta name="description" content="Institutional-grade financial visualization and tracking" />
       </head>
-      <body style={{ background: '#0f172a', margin: 0 }}>
+      <body>
         {mounted ? (
           <ThemeProvider theme={mode === "dark" ? darkTheme : lightTheme}>
             <GlobalStyles />

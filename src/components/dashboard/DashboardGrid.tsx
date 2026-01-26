@@ -22,6 +22,15 @@ const Btn = styled.button`
   padding: 8px 12px;
   border-radius: 8px;
   background: ${({ theme }) => theme.primary};
+  color: white;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+
+  &:hover {
+    opacity: 0.9;
+  }
 `;
 
 const HeaderContent = styled.div`
@@ -112,6 +121,7 @@ const PlaceholderItem = styled(WidgetItem)`
 `;
 
 export default function DashboardGrid() {
+  const mode = useThemeStore((s) => s.mode);
   const { widgets, convertWidgets, setWidgets } = useDashboardStore();
   const toggleTheme = useThemeStore((s) => s.toggle);
   const [open, setOpen] = useState(false);
@@ -186,12 +196,12 @@ export default function DashboardGrid() {
         </HeaderContent>
 
         <div style={{ display: 'flex', gap: '8px' }}>
-          <Btn onClick={handleExport} title="Export Config to JSON" style={{ background: '#334155' }}>
+          <Btn onClick={handleExport} title="Export Config to JSON" style={{ opacity: 0.8 }}>
             Export
           </Btn>
 
           <label style={{ cursor: 'pointer' }}>
-            <Btn as="span" style={{ background: '#334155', display: 'inline-block' }}>Import</Btn>
+            <Btn as="span" style={{ display: 'inline-block', opacity: 0.8 }}>Import</Btn>
             <input
               type="file"
               accept=".json"
@@ -212,8 +222,8 @@ export default function DashboardGrid() {
                 top: '100%',
                 right: 0,
                 marginTop: '8px',
-                background: '#1f2937',
-                border: '1px solid #374151',
+                background: mode === 'dark' ? '#1f2937' : '#ffffff',
+                border: `1px solid ${mode === 'dark' ? '#374151' : '#e2e8f0'}`,
                 borderRadius: '8px',
                 display: 'flex',
                 flexDirection: 'column',
@@ -238,12 +248,12 @@ export default function DashboardGrid() {
                       textAlign: 'left',
                       background: 'transparent',
                       border: 'none',
-                      color: '#e2e8f0',
+                      color: mode === 'dark' ? '#e2e8f0' : '#0f172a',
                       cursor: 'pointer',
                       fontSize: '14px',
                       transition: 'background 0.2s'
                     }}
-                    onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(255,255,255,0.05)'}
+                    onMouseEnter={(e) => e.currentTarget.style.background = mode === 'dark' ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)'}
                     onMouseLeave={(e) => e.currentTarget.style.background = 'transparent'}
                   >
                     {opt.label}
